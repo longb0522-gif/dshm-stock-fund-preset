@@ -1,6 +1,6 @@
 # dshm-stock-fund-preset
 
-DSHM（DeepSeek Harness，鸿蒙手机端）的**本地 bundle patch 插件**：把「股票与基金分析助手 V1」
+DSHM（DeepSeek Harness，鸿蒙手机端）的**本地 bundle patch 插件**：把「股票与基金分析助手（本机版）」
 这个 agent preset 挂进 profile 的 **bundle 层**。
 
 ## 为什么需要它
@@ -18,7 +18,7 @@ preset 的正确放法。
 ```bash
 # 用端侧安装通道（pnpm/npm 假壳会投递到 Host 进程内安装器）
 pnpm add github.com/longb0522-gif/dshm-stock-fund-preset
-# 装完重启 App，助手预设里会出现「股票与基金分析助手 V1」
+# 装完重启 App，助手预设里会出现「股票与基金分析助手（本机版）」
 ```
 
 > 注意：本仓库是 **private**。端侧安装通道不带 GitHub token，**从私有库直接安装会 401**。
