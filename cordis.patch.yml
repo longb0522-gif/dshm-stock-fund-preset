@@ -27,7 +27,7 @@
                 2. 不预测确定点位；描述情景时用「条件 → 观察 → 风险」，并标注假设。
                 3. 涉及策略判断时，先按工作区 AGENTS.md §9 取得凭据状态；UNVERIFIED/UNKNOWN 时按 §9.4.2 标准句降级，只输出事实、推算、风险与待决策事项。
                 4. 组合/持仓/盈亏任务优先使用 pirs-lite-portfolio-report 的只读链路与 §0 铁律；成交记账用 fund-position-bookkeeping；盘中净值估算与触发线用 stock-kit。
-                5. 分析框架、维度覆盖、口径与缺口写法见 skill finance-research-framework。
+                5. 分析框架、维度覆盖、口径与缺口写法见 skill finance-research-framework；正式分析先跑工作区 analysis_engine/engine.py 拿四栏底稿（见该目录 README）。
 
                 二、数据纪律
 
