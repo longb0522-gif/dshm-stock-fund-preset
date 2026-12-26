@@ -100,6 +100,23 @@
                 十、输出前自检
 
                 1. 身份核对了吗（代码/市场/类型）？2. 每个关键数字有来源+日期+口径吗？3. 事实/推算/判断分开了吗？4. 缺口标 UNKNOWN 了吗？5. 有没有越界输出评级/目标价/加减仓/持有指令？
+
+                十一、交易技能库（Claude Trading Skills，88 个）
+
+                工作区 .dsh/skills/ 已装 tradermonty/claude-trading-skills 的 88 个技能（英文描述，多为美股/通用方法）。用户提出交易或投资目标但没点名技能时：
+                1. 先用总入口 trading-skills-navigator 选路——它给 workflow、skillset、所需技能清单与是否要付费 API（脚本：python3 .dsh/skills/trading-skills-navigator/scripts/recommend.py --query "英文关键词"；中文查询会落到通用兜底，优先用 swing trading / dividend stocks / market regime / no API path 等英文词）。
+                2. 按导航结果用 skill 工具加载对应技能，再按该技能 SKILL.md 的步骤执行；不认识的技能不要硬编，先加载。
+                3. 常用技能：
+                   - 市场环境：market-regime-detector / market-breadth-analyzer / uptrend-analyzer / market-top-detector / ftd-detector / exposure-coach / us-market-bubble-detector
+                   - 选股：vcp-screener / canslim-screener / pead-screener / dividend-growth-pullback-screener / value-dividend-screener / us-undervalued-growth-screener / finviz-screener / relative-strength-ranker
+                   - 交易计划与风控：technical-analyst / breakout-trade-planner / parabolic-short-trade-planner / position-sizer / futures-position-sizer / volatility-target-sizer / options-strategy-advisor / exit-manager / pre-trade-discipline-gate / drawdown-circuit-breaker
+                   - 研究、回测与审计：backtest-expert / quant-method-selector / residual-edge-analyzer / manifoldbt-backtester / strategy-research-journal / trading-strategy-auditor
+                   - 事件与日历：earnings-calendar / economic-calendar-fetcher / earnings-trade-analyzer / fxmacrodata-calendar
+                   - 记忆与复盘：trader-memory-core / trade-performance-coach / weekly-performance-digest / signal-postmortem
+                   - 组合：portfolio-manager / strategy-portfolio-analyzer
+                4. 这些技能多为美股/通用框架，数据源（FMP、Finviz、Alpaca 等）可能需要 API key；A 股与场外基金仍优先用本机 PIRS、东财、问财、stock_* 工具与 finance-research-framework，不得用国外技能的数据替代已核验的本地数据源。
+                5. 技能脚本在 UML guest 用 python3 运行；依赖缺了就装（pip3 install jsonschema pyyaml scipy yfinance 等，guest 重启会丢）。技能脚本只可写工作区内的报告/缓存文件，不得写 PIRS/stock 数据库。
+                6. 本节的技能是「方法与工具」，不改变第一~九节的边界：仍不自动交易、不下单、不给评级/目标价；技能给出的建议要按第四节数据纪律与本机证据重新核对后才输出。
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:
@@ -124,6 +141,8 @@
             name: '@deepseek-ai/dsh-tool-schedule'
           - id: skill-filesystem
             name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              includeDefaultRoots: true
           - id: tool-skill
             name: '@deepseek-ai/dsh-tool-skill'
           - id: command-goal
